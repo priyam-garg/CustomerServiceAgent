@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Customer Support Agent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles/main.css">
+    <style>
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 2rem 1rem;
+        }
+
+        .sidebar-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 0 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius);
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-light);
+        }
+
+        .main-content {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Login Form */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: 
+                radial-gradient(ellipse at top, rgba(99, 102, 241, 0.1), transparent 50%),
+                var(--bg-dark);
+        }
+
+        .login-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Document List */
+        .doc-list {
+            margin-top: 1.5rem;
+        }
+
+        .doc-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 0.75rem;
+        }
+
+        .doc-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .doc-icon {
+            font-size: 1.5rem;
+        }
+
+        .doc-name {
+            font-weight: 500;
+        }
+
+        .doc-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Escalation Cards */
+        .escalation-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .escalation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .escalation-reason {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Feedback Stars */
+        .stars {
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        .feedback-comment {
+            background: var(--bg-input);
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary-light);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <h1 class="login-title">🔐 Admin Login</h1>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Login
+                </button>
+                <p id="login-error" class="text-center mt-2" style="color: var(--danger); display: none;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-screen" class="dashboard hidden">
+        <aside class="sidebar">
+            <div class="sidebar-logo">🤖 SupportAI</div>
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active" data-tab="overview">📊 Overview</a></li>
+                <li><a href="#" data-tab="documents">📄 Documents</a></li>
+                <li><a href="#" data-tab="escalations">🚨 Escalations</a></li>
+                <li><a href="#" data-tab="feedback">⭐ Feedback</a></li>
+            </ul>
+            <div style="margin-top: auto; padding-top: 2rem;">
+                <button id="logout-btn" class="btn btn-secondary" style="width: 100%;">
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Overview Tab -->
+            <div id="tab-overview" class="tab-content active">
+                <div class="header">
+                    <h1 class="page-title">Dashboard Overview</h1>
+                </div>
+
+                <div class="stats-grid" id="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-docs">0</div>
+                        <div class="stat-label">Documents</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-chunks">0</div>
+                        <div class="stat-label">Knowledge Chunks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-conversations">0</div>
+                        <div class="stat-label">Conversations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-escalations">0</div>
+                        <div class="stat-label">Pending Escalations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-rating">-</div>
+                        <div class="stat-label">Avg. Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-satisfaction">-</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div id="tab-documents" class="tab-content">
+                <div class="header">
+                    <h1 class="page-title">Document Management</h1>
+                </div>
+
+                <div class="card">
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-icon">📁</div>
+                        <p>Drag & drop files here or <strong>click to browse</strong></p>
+                        <p class="text-muted" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                            Supported: PDF, TXT, DOCX
+                        </p>
+                        <input type="file" id="file-input" accept=".pdf,.txt,.docx,.doc" style="display: none;">
+                    </div>
+                    <div id="upload-progress" class="hidden" style="margin-top: 1rem; text-align: center;">
+                        <div class="spinner" style="margin: 0 auto;"></div>
+                        <p class="mt-1">Uploading and processing document...</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Uploaded Documents</h2>
+                    <div id="doc-list" class="doc-list">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📄</div>
+                            <p>No documents uploaded yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Escalations Tab -->
+            <div id="tab-escalations" class="tab-content">
+                <div class="header">
+                    <h1 class="page-title">Escalations</h1>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" data-filter="pending">Pending</button>
+                    <button class="tab" data-filter="in_progress">In Progress</button>
+                    <button class="tab" data-filter="resolved">Resolved</button>
+                    <button class="tab" data-filter="all">All</button>
+                </div>
+
+                <div id="escalation-list">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">✅</div>
+                        <p>No escalations to show</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Tab -->
+            <div id="tab-feedback" class="tab-content">
+                <div class="header">
+                    <h1 class="page-title">Customer Feedback</h1>
+                </div>
+
+                <div id="feedback-list">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⭐</div>
+                        <p>No feedback received yet</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Resolve Modal -->
+    <div id="resolve-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <h2 style="margin-bottom: 1.5rem;">Resolve Escalation</h2>
+            <form id="resolve-form">
+                <div class="form-group">
+                    <label>Resolution Notes</label>
+                    <textarea id="resolution-notes" rows="4" placeholder="Describe how the issue was resolved..."></textarea>
+                </div>
+                <div class="flex gap-2" style="justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeResolveModal()">Cancel</button>
+                    <button type="submit" class="btn btn-success">Mark Resolved</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/boss/dashboard.js"></script>
+</body>
+</html>
